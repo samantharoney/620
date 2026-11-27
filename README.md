@@ -1,4 +1,4 @@
-# OM 620 – Tools and Technologies for Business Analytics
+# OM 620 - Tools and Technologies for Business Analytics
 
 This repository contains my work for OM 620: Tools and Technologies for Business Analytics at California State University San Marcos. It combines Assignments 1 and 2, which use a transaction dataset to explore data cleaning, inventory analysis, and safety stock calculations using Python.
 
@@ -25,13 +25,13 @@ The dataset contains 760,460 transactions and 9 columns related to inventory and
 
 The repository includes the original CSV files used for both assignments. The two assignments use identical copies of the transaction and metadata files.
 
-## Assignment 1 – Data Cleaning
+## Assignment 1 - Data Cleaning
 
 The first assignment focused on exploring the transaction dataset and identifying data quality issues. The work included inspecting the dataset, reviewing column names and data types, and identifying incorrect or missing values.
 
 Some of the issues identified included inconsistent column naming, unusually large lead-time values, negative unit prices, missing information, and negative order quantities. The assignment focused on preparing the data for further analysis.
 
-## Assignment 2 – Safety Stock Calculation
+## Assignment 2 - Safety Stock Calculation
 
 The second assignment builds on the first assignment and uses the transaction data to calculate safety stock requirements.
 
