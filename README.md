@@ -2,7 +2,9 @@
 
 This repository contains my work for OM 620: Tools and Technologies for Business Analytics at California State University San Marcos. The main focus of this project is **Safety Stock Calculation** using a transaction dataset containing inventory and order information.
 
-The project follows a series of steps, beginning with understanding and cleaning the transaction data and ending with calculating and evaluating safety stock requirements for different service levels. The goal is to prepare the data for analysis, identify the products that require safety stock calculations, and compare different methods for estimating inventory needs.
+The purpose of this project is to examine inventory and order data to determine how much safety stock should be maintained for finished goods that follow a make-to-stock (MTS) inventory policy. The analysis follows a series of steps, beginning with understanding and preparing the transaction data and ending with calculating and evaluating safety stock requirements across different products.
+
+Each step builds on the previous one to prepare the data, identify relevant products, summarize demand patterns, and calculate safety stock at different service levels. The project also compares the standard calculation method with a non-parametric approach to better understand how different methods can affect inventory requirements.
 
 ## Repository Structure
 
@@ -25,7 +27,7 @@ om-620-github/
 
 The transaction dataset contains 760,460 transactions and 9 columns related to inventory and orders. These include SKU numbers, inventory types, stocking types, lead times, unit prices, manufacturing sites, division codes, transaction dates, and order quantities.
 
-The dataset provides the information needed to examine inventory activity and calculate safety stock at the SKU level. The repository includes the original CSV files used throughout the analysis.
+The dataset provides the information needed to examine inventory activity and calculate safety stock at the SKU level. The original CSV files used throughout the analysis are included in the repository.
 
 ## Project Steps
 
@@ -35,33 +37,45 @@ The first step was to examine the transaction dataset and understand the informa
 
 ### Step 2: Clean and Prepare the Data
 
-Before calculating safety stock, the transaction data needed to be cleaned. Several data quality issues were identified, including inconsistent column names, missing values, unusually large lead-time values, and negative unit prices and order quantities.
+Before performing the analysis, the transaction data needed to be reviewed for data quality issues. These included inconsistent column names, missing values, unusually large lead-time values, and negative unit prices and order quantities.
 
-The cleaning process included standardizing column names, correcting lead-time values, converting negative unit prices and order quantities to positive values, and filling missing values with "Unknown." These changes helped create a more consistent dataset for the inventory analysis.
+The initial cleaning process included standardizing column names, examining unusual numerical values, and determining how to handle missing information. We also reviewed which missing values could be retained and which fields were necessary for identifying the products included in the analysis.
 
-### Step 3: Identify the Relevant Products
+### Step 3: Identify Relevant Products and Explore Key Dimensions
 
-After cleaning the data, the next step was to identify the products relevant to the safety stock analysis. The dataset was filtered to include finished goods (FG) and make-to-stock (MTS) products. This narrowed the analysis to the inventory items that were appropriate for the safety stock calculations.
+After cleaning the data, the next step was to identify the products relevant to the safety stock analysis. The dataset was filtered to include finished goods (FG) that follow a make-to-stock (MTS) inventory policy. This narrowed the analysis to the products appropriate for the safety stock calculations.
 
-The filtered data was then used to examine the number of unique SKUs and prepare the information for SKU-level analysis.
+Additional exploration was also completed to better understand the filtered dataset. This included examining unique SKUs, manufacturing sites, and divisions, as well as reviewing the highest and lowest order quantities. Country codes were extracted from manufacturing site information to identify the countries represented in the dataset. Total sales value was also calculated using order quantity and unit price.
 
-### Step 4: Calculate Safety Stock
+### Step 4: Prepare the Data for Safety Stock Calculations
 
-Once the relevant products were identified, the data was grouped by SKU to calculate important demand statistics. These included minimum, maximum, mean, median, variance, and standard deviation of order quantities. Average lead time was also calculated for each SKU.
+Before moving into the calculations, the original transaction dataset was cleaned again using updated decisions based on feedback from the previous analysis. This included correcting lead-time values, converting negative unit prices and order quantities to positive values, and filling missing values with "Unknown."
 
-Safety stock was then calculated at three different service levels: 75%, 90%, and 95%. The calculations used the standard normal distribution to determine the appropriate z-scores for each service level. Comparing these levels helped show how higher service expectations affect the amount of inventory a company needs to keep available.
+These adjustments helped create a more consistent dataset for the final calculations. Some of the earlier exploratory steps were not repeated because they were not directly needed for determining safety stock. The focus was on preparing the SKU, order quantity, and lead-time information needed for the next steps.
 
-### Step 5: Evaluate the Safety Stock Results
+### Step 5: Summarize Demand and Lead Time by SKU
 
-After calculating safety stock for each SKU, the results were examined to better understand the inventory requirements across the products. The analysis identified the SKUs with the highest and lowest safety stock requirements and calculated the average safety stock across all SKUs at the 95% service level.
+Once the data was prepared, the filtered transactions were grouped by SKU to better understand demand patterns for each product. Several descriptive statistics were calculated for order quantities, including the minimum, maximum, mean, median, variance, and standard deviation. Average lead time was also calculated for each SKU.
 
-This step helped evaluate how safety stock requirements vary between products and how much additional inventory may be needed to support a higher service level.
+These statistics provided the information needed for the safety stock calculations. In particular, standard deviation helped measure differences in order quantities, while average lead time represented the time needed to replenish each product.
 
-### Step 6: Compare Calculation Methods
+### Step 6: Calculate Safety Stock at Different Service Levels
 
-The final step explored a non-parametric approach to safety stock calculation. This method uses empirical quantiles from the actual order quantity data rather than relying on the normal distribution assumption.
+Using the demand and lead-time statistics, safety stock was calculated for each SKU at three different service levels: 75%, 90%, and 95%.
 
-The results were compared with the standard safety stock calculations to examine how the two approaches differ. This provided another way to estimate inventory needs and consider how the choice of calculation method can affect safety stock requirements.
+The standard safety stock formula and corresponding z-scores were used to estimate the additional inventory needed at each service level. Comparing the three levels helped show how higher service expectations affect the amount of safety stock a company may need to maintain.
+
+### Step 7: Evaluate Safety Stock Requirements Across SKUs
+
+After calculating safety stock, the results were examined to better understand inventory requirements across the different products. The analysis focused on the 95% service level and identified the SKUs with the highest and lowest safety stock requirements.
+
+Summary statistics, including the average and median safety stock, were also reviewed to understand how requirements varied across all SKUs. This provided a clearer picture of which products may require more additional inventory to support customer demand.
+
+### Step 8: Compare Normal and Non-Parametric Safety Stock Methods
+
+The final step explored a non-parametric approach to safety stock calculation. Unlike the standard method, which assumes demand follows a normal distribution, the non-parametric method uses empirical quantiles from the actual order quantity data.
+
+The results from both methods were compared at the 95% service level to examine differences in their average, median, and overall distributions. This comparison provided another perspective on estimating inventory needs and showed how the choice of calculation method can affect safety stock requirements across SKUs.
 
 ## How to Run
 
